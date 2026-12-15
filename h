@@ -5,6 +5,13 @@
 #
 set -euo pipefail
 
+# h needs bash >= 4 (declare -gA, ${var^^}). Fail fast with a clear hint.
+if (( BASH_VERSINFO[0] < 4 )); then
+  echo "h: bash >= 4 is required; this is bash $BASH_VERSION." >&2
+  echo "h: on macOS /bin/bash is 3.2. Install a newer one: brew install bash" >&2
+  exit 1
+fi
+
 H_CONFIG="${H_LAYOUTS_CONFIG:-$HOME/.config/herdr/layouts.yaml}"
 
 # ──────────────────────────────────────────────────────────────────────
