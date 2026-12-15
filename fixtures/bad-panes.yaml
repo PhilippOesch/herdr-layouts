@@ -1,0 +1,36 @@
+layouts:
+  zero-size:
+    placement: tab
+    target: { kind: folder, path: "$REPO" }
+    panes:
+      - {}
+      - { split: right, size: 0 }
+  hundred-size:
+    placement: tab
+    target: { kind: folder, path: "$REPO" }
+    panes:
+      - {}
+      - { split: right, size: 100 }
+  from-left:
+    placement: tab
+    target: { kind: folder, path: "$REPO" }
+    panes:
+      - {}
+      - { split: right, from: left }
+  split-on-root:
+    placement: tab
+    target: { kind: folder, path: "$REPO" }
+    panes:
+      - { split: right }
+  split-down-missing:
+    placement: tab
+    target: { kind: folder, path: "$REPO" }
+    panes:
+      - {}
+      - { size: 30 }
+  bad-split-direction:
+    placement: tab
+    target: { kind: folder, path: "$REPO" }
+    panes:
+      - {}
+      - { split: up }

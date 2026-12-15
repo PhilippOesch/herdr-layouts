@@ -1,0 +1,11 @@
+layouts:
+  daily:
+    description: Standard day setup
+    workspace:
+      name: daily
+      tabs:
+        - target: { kind: folder, path: "$REPO" }
+          panes:
+            - {}
+            - { split: right, size: 30, agent: pi, cwd: "$REPO/docs" }
+        - target: { kind: worktree, branch: main, path: "$REPO/.worktree/docs" }

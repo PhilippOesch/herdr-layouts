@@ -1,0 +1,34 @@
+# $R is filled by test.sh with a temporary folder holding bare/ (a bare
+# repo with a master worktree and local branches local-feat, feat2).
+layouts:
+  plan-review:
+    vars:
+      r: ask
+      name: ask
+      app: { ask: true, default: "" }
+    workspace:
+      name: "Review_$NAME"
+      tabs:
+        - label: agent
+          target: { kind: folder, path: "$R" }
+          panes:
+            - agent: claude
+        - label: cli
+          panes:
+            - target: { kind: worktree, repo: "$R/bare", branch: "$APP", default: master, path: "$R/bare/$NAME", base_ref: remote, existing: error }
+              name: app
+            - split: right
+              target: { kind: worktree, repo: "$R/bare", branch: "$APP", default: master, path: "$R/bare/$NAME", base_ref: remote, existing: error }
+              name: "a-$NAME"
+        - label: app
+          when: "$APP"
+          target: { kind: worktree, repo: "$R/bare", branch: "$APP", default: master, path: "$R/bare/$NAME", base_ref: remote, existing: error }
+          panes:
+            - run: nvim
+  collide:
+    vars: { r: ask }
+    placement: tab
+    panes:
+      - target: { kind: worktree, repo: "$R/bare", branch: local-feat, path: "$R/x" }
+      - split: right
+        target: { kind: worktree, repo: "$R/bare", branch: feat2, path: "$R/x" }

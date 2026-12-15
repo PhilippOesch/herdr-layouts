@@ -1,0 +1,13 @@
+layouts:
+  svn:
+    placement: tab
+    target: { kind: svn, path: "$REPO" }
+  folder-no-path:
+    placement: tab
+    target: { kind: folder }
+  worktree-no-branch:
+    placement: tab
+    target: { kind: worktree, path: "$REPO/.worktree/x" }
+  worktree-empty-base-ref:
+    placement: tab
+    target: { kind: worktree, branch: ask, base_ref: "" }

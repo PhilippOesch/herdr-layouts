@@ -1,0 +1,4 @@
+layouts:
+  reopen:
+    placement: tab
+    target: { kind: worktree, branch: ask, existing: reopen }

@@ -1,0 +1,11 @@
+layouts:
+  typo-key:
+    placement: tab
+    target: { kind: folder, path: "$REPO" }
+    panes:
+      - {}
+      - { split: right, szie: 30 }
+  layout-level:
+    placement: tab
+    labl: my-label
+    target: { kind: folder, path: "$REPO" }

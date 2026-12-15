@@ -1,0 +1,28 @@
+layouts:
+  ide-worktree:
+    description: IDE panes in a fresh worktree
+    placement: workspace
+    target:
+      kind: worktree
+      branch: ask
+      path: "$REPO/.worktree/$BRANCH"
+      base_ref: ask
+      existing: open
+    panes:
+      - cwd: "$REPO/src"
+      - split: right
+        size: 30
+        agent: pi
+      - split: down
+        from: root
+        size: 40
+        cwd: ~/docs
+  pi-quick:
+    description: Single pi agent pane
+    placement: tab
+    target: { kind: folder, path: ask }
+    panes:
+      - agent: pi
+  cli:
+    placement: tab
+    target: { kind: folder, path: "$REPO" }

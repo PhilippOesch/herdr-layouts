@@ -1,0 +1,13 @@
+layouts:
+  review:
+    vars:
+      name: { ask: true, forbid: "/ " }
+      app: { ask: true, default: "" }
+    workspace:
+      name: ask
+      tabs:
+        - label: ask
+          target: { kind: folder, path: ask }
+        - when: "$APP"
+          panes:
+            - target: { kind: worktree, repo: /r, branch: ask, default: master }

@@ -1,0 +1,20 @@
+# Layouts for h. Every field is documented in README.md:
+# https://github.com/PhilippOesch/herdr-layouts#readme
+layouts:
+  claude:
+    description: Claude tab in the current workspace
+    placement: tab
+    label: ask
+    target: { kind: folder, path: ask }
+    panes:
+      - agent: claude
+
+  claude-ws:
+    description: New workspace, first tab runs claude
+    workspace:
+      name: ask
+      tabs:
+        - label: agent
+          target: { kind: folder, path: ask }
+          panes:
+            - agent: claude

@@ -1,0 +1,21 @@
+# $R is set by test.sh to a temporary bare repo with a local origin.
+layouts:
+  lookup:
+    placement: tab
+    target: { kind: worktree, repo: "$R", branch: ask, default: master }
+  review:
+    placement: tab
+    target:
+      kind: worktree
+      repo: "$R"
+      branch: ask
+      default: master
+      path: "$R/review"
+      base_ref: remote
+      existing: error
+  no-default:
+    placement: tab
+    target: { kind: worktree, repo: "$R", branch: "$B" }
+  var-default:
+    placement: tab
+    target: { kind: worktree, repo: "$R", branch: "$B", default: master }

@@ -1,0 +1,13 @@
+layouts:
+  no-name:
+    workspace:
+      tabs: [{ target: { kind: folder, path: "$REPO" } }]
+  empty-tabs:
+    workspace:
+      name: x
+      tabs: []
+  tab-unknown-key:
+    workspace:
+      name: x
+      tabs:
+        - { target: { kind: folder, path: "$REPO" }, labell: x }

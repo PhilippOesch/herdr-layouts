@@ -1,0 +1,11 @@
+layouts:
+  no-structure:
+    description: neither placement nor workspace
+    target: { kind: folder, path: "$REPO" }
+  both-structures:
+    placement: tab
+    workspace: { name: x, tabs: [{ target: { kind: folder, path: "$REPO" } }] }
+    target: { kind: folder, path: "$REPO" }
+  bad-placement:
+    placement: pane
+    target: { kind: folder, path: "$REPO" }

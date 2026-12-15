@@ -1,0 +1,36 @@
+layouts:
+  pane-targets:
+    placement: tab
+    label: cli
+    focus: false
+    panes:
+      - target: { kind: worktree, repo: ~/code/app, branch: ask, default: master }
+        name: app
+      - split: right
+        target: { kind: folder, path: /tmp }
+        run: nvim
+  repo-remote:
+    vars:
+      name: ask
+      app: { ask: true, default: "" }
+      tag: { ask: true, forbid: "/ " }
+    workspace:
+      name: "Review_$NAME"
+      tabs:
+        - label: agent
+          target: { kind: folder, path: ~/code }
+          panes:
+            - agent: claude
+        - label: "$NAME"
+          when: "$APP"
+          target:
+            kind: worktree
+            repo: ~/code/app
+            branch: "$APP"
+            default: master
+            path: "~/code/app/$NAME"
+            base_ref: remote
+            existing: error
+          panes:
+            - run: nvim
+              name: "$TAG"

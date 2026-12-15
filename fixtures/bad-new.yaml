@@ -1,0 +1,79 @@
+layouts:
+  pane-target-bad-kind:
+    placement: tab
+    panes:
+      - target: { kind: svn, path: /tmp }
+  pane-target-missing:
+    placement: tab
+    panes:
+      - target: { kind: folder, path: /tmp }
+      - split: right
+  repo-empty:
+    placement: tab
+    target: { kind: worktree, branch: x, repo: "" }
+  repo-on-folder:
+    placement: tab
+    target: { kind: folder, path: /tmp, repo: /tmp }
+  default-on-folder:
+    placement: tab
+    target: { kind: folder, path: /tmp, default: x }
+  default-not-string:
+    placement: tab
+    target: { kind: worktree, branch: x, default: [a] }
+  remote-without-repo:
+    placement: tab
+    target: { kind: worktree, branch: x, base_ref: remote }
+  var-bad-value:
+    vars: { name: maybe }
+    placement: tab
+    target: { kind: folder, path: /tmp }
+  var-unknown-key:
+    vars: { name: { ask: true, defualt: x } }
+    placement: tab
+    target: { kind: folder, path: /tmp }
+  var-no-ask:
+    vars: { name: { default: x } }
+    placement: tab
+    target: { kind: folder, path: /tmp }
+  when-undeclared:
+    workspace:
+      name: x
+      tabs:
+        - target: { kind: folder, path: /tmp }
+          when: "$NOPE"
+  when-not-var:
+    vars: { app: ask }
+    workspace:
+      name: x
+      tabs:
+        - target: { kind: folder, path: /tmp }
+          when: "APP"
+  run-and-agent:
+    placement: tab
+    target: { kind: folder, path: /tmp }
+    panes:
+      - { run: nvim, agent: pi }
+  run-empty:
+    placement: tab
+    target: { kind: folder, path: /tmp }
+    panes:
+      - { run: "" }
+  label-empty:
+    placement: tab
+    label: ""
+    target: { kind: folder, path: /tmp }
+  label-on-workspace:
+    workspace:
+      name: x
+      label: y
+      tabs:
+        - target: { kind: folder, path: /tmp }
+  focus-not-bool:
+    placement: tab
+    focus: "yes"
+    target: { kind: folder, path: /tmp }
+  name-empty:
+    placement: tab
+    target: { kind: folder, path: /tmp }
+    panes:
+      - { name: "" }

@@ -1,0 +1,19 @@
+layouts:
+  worktree-ask:
+    placement: workspace
+    target: { kind: worktree, branch: ask }
+  folder-ask:
+    placement: tab
+    target: { kind: folder, path: ask }
+  multi:
+    workspace:
+      name: ask
+      tabs:
+        - target: { kind: folder, path: ask }
+          panes:
+            - {}
+            - { split: right, agent: pi }
+        - target: { kind: worktree, branch: ask }
+  no-slots:
+    placement: tab
+    target: { kind: folder, path: "$REPO" }
